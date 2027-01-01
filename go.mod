@@ -1,6 +1,8 @@
 module github.com/sethvargo/gcpkms-rand
 
-go 1.26.0
+go 1.27
+
+toolchain go1.27.5
 
 require (
 	cloud.google.com/go/kms v1.38.0
