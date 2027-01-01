@@ -10,8 +10,8 @@ import (
 	mathrand "math/rand"
 
 	kms "cloud.google.com/go/kms/apiv1"
+	"cloud.google.com/go/kms/apiv1/kmspb"
 	"google.golang.org/api/option"
-	kmspb "google.golang.org/genproto/googleapis/cloud/kms/v1"
 )
 
 // Ensure Reader implements Read and Close.
