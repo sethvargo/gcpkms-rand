@@ -16,12 +16,15 @@ permissions:
 jobs:
   test:
     name: 'test'
+    permissions:
+      contents: 'read'
+      id-token: 'write'
     strategy:
       fail-fast: false
     runs-on: 'ubuntu-latest'
 
     env:
-      GOOGLE_CLOUD_KMS_LOCATION: "projects/vargolabs/locations/us-east1"
+      GOOGLE_CLOUD_KMS_LOCATION: 'projects/vargolabs/locations/us-east1'
 
     steps:
     - uses: 'actions/checkout@v7.0.1'
@@ -29,6 +32,11 @@ jobs:
     - uses: 'actions/setup-go@v7.1.0'
       with:
         go-version-file: 'go.mod'
+
+    - uses: 'google-github-actions/auth@v3.1.0'
+      with:
+        workload_identity_provider: 'projects/798205787682/locations/global/workloadIdentityPools/github-actions/providers/sethvargo-gcpkms-rand'
+        service_account: 'github-actions@vargolabs.iam.gserviceaccount.com'
 
     - name: 'test'
       run: |-
